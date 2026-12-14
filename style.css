@@ -401,9 +401,27 @@ h1 {
 .grid tbody tr:hover td:first-child {
   box-shadow: inset 2px 0 0 var(--amber);
 }
-.grid .null {
-  color: var(--null);
-  font-style: italic;
+.grid tbody td {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+.grid tbody td img {
+  float: left;
+  margin: 0.08rem 0.8rem 0 0;
+  opacity: 0.85;
+}
+.grid tbody td > span {
+  display: block;
+  overflow: hidden;
+}
+.grid tbody tr:hover td img {
+  opacity: 1;
+}
+.grid tbody td:nth-child(3) {
+  color: var(--dim);
+}
+.grid tbody td:nth-child(3) img {
+  opacity: 0.45;
 }
 
 /* Features */
