@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tablecli: a terminal UI for databases, in one binary</title>
+<meta name="description" content="tablecli is a fast, light terminal UI for SQLite, Postgres, MySQL, DuckDB, MongoDB and more. One portable binary, nothing to install first.">
+<meta property="og:title" content="tablecli: a terminal UI for databases, in one binary">
+<meta property="og:description" content="Browse, query and edit SQLite, Postgres, MySQL, DuckDB, MongoDB and more from the terminal. One portable binary, nothing to install first.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tablecli.github.io/">
+<meta property="og:image" content="https://tablecli.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/commit-mono-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="bar top" role="banner">
+  <a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="22" height="22"> tablecli</a>
+  <nav aria-label="Sections">
+    <a href="#install">Install <kbd>1</kbd></a>
+    <a href="#databases">Databases <kbd>2</kbd></a>
+    <a href="#features">Features <kbd>3</kbd></a>
+    <a href="#start">Quick start <kbd>4</kbd></a>
+  </nav>
+  <nav class="out" aria-label="Elsewhere">
+    <a href="https://github.com/tablecli/tablecli/blob/main/docs/usage.md">Docs</a>
+    <a href="https://github.com/tablecli/tablecli">GitHub <kbd>g</kbd></a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <p class="prompt" aria-hidden="true">›&nbsp;<span class="caret">_</span></p>
+    <h1>A fast, light terminal UI for&nbsp;databases.</h1>
+    <p class="sub">One portable binary. <em>Nothing to install first.</em></p>
+
+    <div class="cmd" data-copy="brew install tablecli/tap/tablecli">
+      <code><span class="ps">$</span> brew install tablecli/tap/tablecli</code>
+      <button type="button" class="copy" aria-label="Copy the install command">copy</button>
+    </div>
+    <p class="fine">macOS and Linux. <a href="#install">Other ways to install</a>, or try it without a database: <code>tablecli --demo</code></p>
+
+    <figure class="term">
+      <div class="tabs" role="tablist" aria-label="Recordings">
+        <button role="tab" aria-selected="true" data-clip="demo" data-label="tablecli: the catalog, the editor with completion, results, the JSON tree and the command palette">1:tour</button>
+        <button role="tab" aria-selected="false" data-clip="dashboard" data-label="The dashboard on Postgres: figures over time, sessions, a blocked query freed, maintenance">2:dashboard</button>
+        <button role="tab" aria-selected="false" data-clip="chart" data-label="Charts: revenue by week as a line, then by category as bars">3:charts</button>
+        <button role="tab" aria-selected="false" data-clip="explain" data-label="Query plans: a three-table join on Postgres as a tree, the heaviest step marked">4:plans</button>
+      </div>
+      <video id="clip" src="assets/demo.mp4" poster="assets/demo.jpg" width="1440" height="864"
+             autoplay muted loop playsinline preload="metadata"
+             aria-label="tablecli: the catalog, the editor with completion, results, the JSON tree and the command palette"></video>
+    </figure>
+  </section>
+
+  <section class="pane" id="install" tabindex="-1" aria-labelledby="h-install">
+    <h2 id="h-install"><span class="n">[1]</span> Install</h2>
+    <div class="choose" role="tablist" aria-label="How to install">
+      <button role="tab" aria-selected="true" data-way="brew">Homebrew</button>
+      <button role="tab" aria-selected="false" data-way="script">Script</button>
+      <button role="tab" aria-selected="false" data-way="nix">Nix</button>
+      <button role="tab" aria-selected="false" data-way="windows">Windows</button>
+      <button role="tab" aria-selected="false" data-way="source">Source</button>
+    </div>
+    <div class="way" data-way="brew">
+      <div class="cmd" data-copy="brew install tablecli/tap/tablecli"><code><span class="ps">$</span> brew install tablecli/tap/tablecli</code><button type="button" class="copy">copy</button></div>
+    </div>
+    <div class="way" data-way="script" hidden>
+      <div class="cmd" data-copy="curl --proto '=https' --tlsv1.2 -LsSf https://github.com/tablecli/tablecli/releases/latest/download/tablecli-installer.sh | sh"><code><span class="ps">$</span> curl --proto '=https' --tlsv1.2 -LsSf https://github.com/tablecli/tablecli/releases/latest/download/tablecli-installer.sh | sh</code><button type="button" class="copy">copy</button></div>
+    </div>
+    <div class="way" data-way="nix" hidden>
+      <div class="cmd" data-copy="nix run github:tablecli/tablecli"><code><span class="ps">$</span> nix run github:tablecli/tablecli</code><button type="button" class="copy">copy</button></div>
+    </div>
+    <div class="way" data-way="windows" hidden>
+      <div class="cmd" data-copy="powershell -ExecutionPolicy Bypass -c &quot;irm https://github.com/tablecli/tablecli/releases/latest/download/tablecli-installer.ps1 | iex&quot;"><code><span class="ps">&gt;</span> powershell -ExecutionPolicy Bypass -c "irm https://github.com/tablecli/tablecli/releases/latest/download/tablecli-installer.ps1 | iex"</code><button type="button" class="copy">copy</button></div>
+      <p class="fine">Windows is a preview: built and tested with every release, not yet used much by hand.</p>
+    </div>
+    <div class="way" data-way="source" hidden>
+      <div class="cmd" data-copy="cargo install --locked --git https://github.com/tablecli/tablecli tablecli"><code><span class="ps">$</span> cargo install --locked --git https://github.com/tablecli/tablecli tablecli</code><button type="button" class="copy">copy</button></div>
+    </div>
+    <ul class="notes">
+      <li>macOS (Apple silicon, Intel) and Linux (x86_64, arm64; glibc 2.28 or later: RHEL 8, Debian 11, Ubuntu 20.04 and newer).</li>
+      <li>About 15 MB. No Python, no runtime, no virtualenv: the same on a laptop, a server over SSH or a minimal container.</li>
+      <li>Archives for every platform are on the <a href="https://github.com/tablecli/tablecli/releases/latest">releases page</a>.</li>
+    </ul>
+  </section>
+
+  <section class="pane" id="databases" tabindex="-1" aria-labelledby="h-databases">
+    <h2 id="h-databases"><span class="n">[2]</span> Databases</h2>
+    <div class="grid-wrap">
+      <table class="grid">
+        <thead>
+          <tr><th scope="col">stable</th><th scope="col">experimental</th><th scope="col">planned</th></tr>
+          <tr class="types" aria-hidden="true"><td>the most used</td><td>newer, less used</td><td>not yet</td></tr>
+        </thead>
+        <tbody>
+          <tr><td>SQLite</td><td>SQL Server</td><td>Redis</td></tr>
+          <tr><td>PostgreSQL</td><td>ClickHouse</td><td>libSQL / Turso</td></tr>
+          <tr><td>MySQL / MariaDB</td><td>DynamoDB</td><td>Cloudflare D1</td></tr>
+          <tr><td>DuckDB, and CSV, Parquet, JSON files</td><td>MongoDB <span class="dim">(reads, for now)</span></td><td>BigQuery</td></tr>
+          <tr><td>Folders of data files</td><td>Any ODBC source</td><td>Snowflake</td></tr>
+          <tr><td class="null">NULL</td><td>S3 buckets of data files</td><td>Trino</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">6 rows. Every adapter is tested against real servers. Adding one is <a href="https://github.com/tablecli/tablecli/blob/main/docs/adapters.md">a small Rust crate</a> or <a href="https://github.com/tablecli/tablecli/blob/main/docs/plugins.md">a plugin in any language</a>.</p>
+  </section>
+
+  <section class="pane" id="features" tabindex="-1" aria-labelledby="h-features">
+    <h2 id="h-features"><span class="n">[3]</span> Features</h2>
+    <dl class="feats">
+      <div><dt>Catalog and diagrams</dt><dd>Browse and search tables and columns. Draw a schema's tables and foreign keys right in the terminal, and jump from table to table.</dd></div>
+      <div><dt>Editor</dt><dd>Highlighting, completion that knows your schema, formatting, vim keys, history. <code>EXPLAIN</code> as a tree, the heaviest step marked.</dd></div>
+      <div><dt>Results</dt><dd>Sort, filter, follow a foreign key to its row, edit cells, read JSON as a tree. Rows stream in, so a big query won't eat your memory.</dd></div>
+      <div><dt>Charts</dt><dd>Any result with a number is one key from a chart: lines over time or bars by name.</dd></div>
+      <div><dt>Dashboard</dt><dd>Who is connected, who blocks whom, queries per second, sizes, slow queries. Cancel a query from its row.</dd></div>
+      <div><dt>Files and S3</dt><dd>A folder or a bucket in the catalog: CSV, Parquet and JSON open like tables, with SQL across them.</dd></div>
+      <div><dt>Careful</dt><dd>Passwords in the OS keychain, <code>--read-only</code>, and a question before anything is written on a connection marked production.</dd></div>
+      <div><dt>Over SSH, and in scripts</dt><dd><code>--ssh me@bastion</code> reaches a database behind one. <code>tablecli db -e "select …"</code> prints CSV, JSON or a table.</dd></div>
+    </dl>
+    <p class="fine">Keyboard first, mouse friendly: <kbd>:</kbd> for every command, <kbd>?</kbd> for every key. <a href="https://github.com/tablecli/tablecli/blob/main/docs/usage.md">Everything it does</a>, <a href="https://github.com/tablecli/tablecli/blob/main/docs/benchmarks.md">benchmarks</a>, <a href="https://github.com/tablecli/tablecli/blob/main/docs/comparison.md">how it compares</a>.</p>
+  </section>
+
+  <section class="pane" id="start" tabindex="-1" aria-labelledby="h-start">
+    <h2 id="h-start"><span class="n">[4]</span> Quick start</h2>
+<pre class="shell"><code><span class="ps">$</span> tablecli                              <span class="c"># the connections picker</span>
+<span class="ps">$</span> tablecli --demo                       <span class="c"># a sample shop database to try it on</span>
+<span class="ps">$</span> tablecli app.db                       <span class="c"># a SQLite file</span>
+<span class="ps">$</span> tablecli postgres://me@localhost/app  <span class="c"># asks for the password if needed</span>
+<span class="ps">$</span> tablecli sales.parquet                <span class="c"># CSV, Parquet, JSON files, through DuckDB</span>
+<span class="ps">$</span> tablecli s3://bucket/sales            <span class="c"># an S3 bucket or prefix</span>
+<span class="ps">$</span> tablecli mongodb://me@localhost/shop  <span class="c"># MongoDB (reads, for now)</span>
+<span class="ps">$</span> tablecli --ssh me@bastion postgres://app@db.internal/app
+<span class="ps">$</span> tablecli app.db -e "select * from users" &gt; users.csv   <span class="c"># no TUI</span></code></pre>
+  </section>
+
+  <footer>
+    <p>Free and open source, MIT or Apache-2.0. Written in Rust with <a href="https://ratatui.rs">ratatui</a>.</p>
+    <p><a href="https://github.com/tablecli/tablecli">Source</a> · <a href="https://github.com/tablecli/tablecli/blob/main/CHANGELOG.md">Changelog</a> · <a href="https://github.com/tablecli/tablecli/issues">Report a bug</a></p>
+  </footer>
+</main>
+
+<div class="bar status" aria-hidden="true">
+  <span class="mode">NORMAL</span>
+  <span class="msg" id="msg">tablecli.github.io</span>
+  <span class="hints">Install (1)&nbsp; Databases (2)&nbsp; Features (3)&nbsp; Quick start (4)&nbsp; Top (0)&nbsp; GitHub (g)</span>
+</div>
+
+<script src="site.js" defer></script>
+</body>
+</html>

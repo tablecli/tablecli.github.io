@@ -1,0 +1,507 @@
+/* tablecli.github.io: the page is laid out like the app, in its colours. */
+
+@font-face {
+  font-family: "Commit Mono";
+  src: url("assets/fonts/commit-mono-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Commit Mono";
+  src: url("assets/fonts/commit-mono-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Commit Mono";
+  src: url("assets/fonts/commit-mono-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --bg: #17191c;
+  --pane: #1d2024;
+  --raise: #26292e; /* the logo's tile */
+  --line: #3b4048;
+  --text: #d6d9de; /* the logo's grid */
+  --dim: #8d939d;
+  --amber: #f5b83d; /* the logo's prompt */
+  --amber-ink: #1b1508;
+  --null: #6f7580;
+  --bar: 2.25rem;
+  --wide: 68rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--bar) + 1.5rem);
+}
+
+body {
+  margin: 0;
+  padding: var(--bar) 0 calc(var(--bar) + 1rem);
+  background:
+    radial-gradient(60rem 30rem at 85% -10rem, rgba(245, 184, 61, 0.07), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.012) 0 1px, transparent 1px 3px),
+    var(--bg);
+  color: var(--text);
+  font: 400 0.95rem/1.65 "Commit Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-variant-ligatures: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--amber);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+a:hover {
+  color: var(--amber);
+}
+
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+kbd {
+  font: inherit;
+  color: var(--amber);
+}
+
+code {
+  font: inherit;
+}
+
+em {
+  color: var(--amber);
+  font-style: italic;
+}
+
+.dim {
+  color: var(--dim);
+}
+
+/* The top bar and the status line, as in the app. */
+
+.bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  height: var(--bar);
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0 1rem;
+  background: var(--raise);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+.bar a {
+  text-decoration: none;
+  color: var(--text);
+}
+.bar a:hover {
+  color: var(--amber);
+}
+.bar nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.top {
+  top: 0;
+  border-bottom: 1px solid var(--line);
+}
+.top .brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 700;
+}
+.top .out {
+  margin-left: auto;
+}
+.top kbd::before {
+  content: "(";
+  color: var(--dim);
+}
+.top kbd::after {
+  content: ")";
+  color: var(--dim);
+}
+
+.status {
+  bottom: 0;
+  border-top: 1px solid var(--line);
+  padding-left: 0;
+  gap: 1rem;
+}
+.status .mode {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  padding: 0 0.9rem;
+  background: var(--amber);
+  color: var(--amber-ink);
+  font-weight: 700;
+}
+.status .msg {
+  color: var(--text);
+}
+.status .hints {
+  margin-left: auto;
+  color: var(--dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+main {
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Hero */
+
+.hero {
+  padding: 4.5rem 0 1rem;
+}
+.prompt {
+  margin: 0 0 1rem;
+  color: var(--amber);
+  font-weight: 700;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+h1 {
+  margin: 0;
+  max-width: 22ch;
+  font-size: clamp(2rem, 5.2vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+.sub {
+  margin: 1.1rem 0 2.2rem;
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  color: var(--dim);
+}
+
+.cmd {
+  display: flex;
+  align-items: stretch;
+  max-width: 100%;
+  width: fit-content;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--pane);
+}
+.cmd code {
+  padding: 0.7rem 1rem;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: thin;
+}
+.ps {
+  color: var(--amber);
+  user-select: none;
+  margin-right: 0.35em;
+}
+.copy {
+  flex: none;
+  padding: 0 1rem;
+  border: 0;
+  border-left: 1px solid var(--line);
+  border-radius: 0 5px 5px 0;
+  background: transparent;
+  color: var(--dim);
+  font: inherit;
+  cursor: pointer;
+  min-width: 5.2rem;
+}
+.copy:hover,
+.copy.done {
+  background: var(--amber);
+  color: var(--amber-ink);
+}
+
+.fine {
+  margin: 0.9rem 0 0;
+  font-size: 0.85rem;
+  color: var(--dim);
+}
+.fine code {
+  color: var(--text);
+}
+
+/* The recording, in a pane with the app's tab bar. */
+
+.term {
+  margin: 3rem 0 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #0f1113;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.4),
+    0 2.5rem 5rem -2rem rgba(0, 0, 0, 0.8),
+    0 0 6rem -2rem rgba(245, 184, 61, 0.18);
+}
+.term video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1440 / 864;
+  background: #0f1113;
+}
+.tabs,
+.choose {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+}
+.tabs {
+  border-bottom: 1px solid var(--line);
+  background: var(--raise);
+}
+.tabs button,
+.choose button {
+  border: 0;
+  background: transparent;
+  color: var(--dim);
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+.tabs button:hover,
+.choose button:hover {
+  color: var(--text);
+}
+.tabs button[aria-selected="true"] {
+  background: var(--amber);
+  color: var(--amber-ink);
+  font-weight: 700;
+}
+
+/* Panes: a border with its title on it; the one in focus is drawn heavier. */
+
+.pane {
+  position: relative;
+  margin: 4rem 0 0;
+  padding: 2rem 1.5rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--pane);
+  outline: none;
+}
+.pane h2 {
+  position: absolute;
+  top: -0.82em;
+  left: 1rem;
+  margin: 0;
+  padding: 0 0.6rem;
+  background: linear-gradient(var(--bg) 50%, var(--pane) 50%);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+.pane h2 .n {
+  color: var(--dim);
+  font-weight: 400;
+}
+.pane:target,
+.pane.focus,
+.pane:focus {
+  border-color: var(--amber);
+  box-shadow: 0 0 0 1px var(--amber);
+}
+.pane:target h2 .n,
+.pane.focus h2 .n,
+.pane:focus h2 .n {
+  color: var(--amber);
+}
+
+.choose {
+  margin: 0 0 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.choose button[aria-selected="true"] {
+  color: var(--amber);
+  box-shadow: inset 0 -2px 0 var(--amber);
+}
+
+.notes {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--dim);
+  font-size: 0.88rem;
+}
+.notes li {
+  padding-left: 1.4em;
+  text-indent: -1.4em;
+}
+.notes li::before {
+  content: "· ";
+  color: var(--amber);
+  font-weight: 700;
+  margin-right: 0.4em;
+}
+
+/* The databases, as a results grid. */
+
+.grid-wrap {
+  overflow-x: auto;
+}
+.grid {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 34rem;
+}
+.grid th,
+.grid td {
+  padding: 0.28rem 1rem 0.28rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+.grid th {
+  font-weight: 700;
+  color: var(--amber);
+  padding-top: 0;
+}
+.grid .types td {
+  color: var(--null);
+  font-size: 0.82rem;
+  padding-top: 0;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.grid tbody tr:first-child td {
+  padding-top: 0.6rem;
+}
+.grid tbody tr:hover td {
+  background: var(--raise);
+}
+.grid tbody td:first-child {
+  box-shadow: inset 2px 0 0 transparent;
+}
+.grid tbody tr:hover td:first-child {
+  box-shadow: inset 2px 0 0 var(--amber);
+}
+.grid .null {
+  color: var(--null);
+  font-style: italic;
+}
+
+/* Features */
+
+.feats {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1.6rem 2.5rem;
+}
+.feats dt {
+  font-weight: 700;
+  color: var(--text);
+}
+.feats dt::before {
+  content: "› ";
+  color: var(--amber);
+}
+.feats dd {
+  margin: 0.25rem 0 0;
+  color: var(--dim);
+  font-size: 0.9rem;
+}
+.feats dd code {
+  color: var(--text);
+  white-space: nowrap;
+}
+#features .fine {
+  margin-top: 1.8rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line);
+}
+
+.shell {
+  margin: 0;
+  overflow-x: auto;
+  line-height: 1.9;
+  scrollbar-width: thin;
+}
+.shell .c {
+  color: var(--null);
+}
+
+footer {
+  margin: 4rem 0 2rem;
+  color: var(--dim);
+  font-size: 0.85rem;
+}
+footer p {
+  margin: 0.3rem 0;
+}
+
+/* One entrance, staggered; none for people who ask for less motion. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero > * {
+    animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .hero > :nth-child(2) { animation-delay: 0.05s; }
+  .hero > :nth-child(3) { animation-delay: 0.1s; }
+  .hero > :nth-child(4) { animation-delay: 0.16s; }
+  .hero > :nth-child(5) { animation-delay: 0.2s; }
+  .hero > :nth-child(6) { animation-delay: 0.3s; }
+  .caret {
+    animation: blink 1.1s steps(2, jump-none) infinite;
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.8rem);
+    }
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media (max-width: 52rem) {
+  .top nav:not(.out),
+  .status .hints,
+  .top .out a:first-child {
+    display: none;
+  }
+  .hero {
+    padding-top: 2.5rem;
+  }
+  .pane {
+    padding: 1.75rem 1rem 1.25rem;
+  }
+  .copy {
+    min-width: 4.2rem;
+    padding: 0 0.7rem;
+  }
+}
