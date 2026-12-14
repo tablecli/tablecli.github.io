@@ -13,6 +13,7 @@ Plain HTML, CSS and one small script. There is no build step: open
 | `style.css` | Its look: the app's panes, top bar and status line |
 | `site.js` | Copy buttons, the tabs, and the keys (`1` to `4`, `0`, `g`) |
 | `assets/*.mp4`, `assets/*.jpg` | The recordings and their still frames, made from the tapes in the main repository's `docs/demo/` |
+| `tools/record.py` | Turns one of those tapes into the site's recording: how to re-record is at its top |
 | `assets/db/` | The databases' marks, from [Simple Icons](https://simpleicons.org) (CC0), in the page's grey; `folder.svg` and `odbc.svg` are ours. Each mark belongs to its owner and is shown to say that tablecli works with that database |
 | `assets/og.png` | The image shown when the page is shared |
 | `assets/fonts/` | Commit Mono, under the SIL Open Font License (`OFL.txt`) |
