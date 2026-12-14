@@ -4,7 +4,8 @@ repository (its docs/demo/), for VHS to record.
 Usage: python3 tools/record.py TAPE NAME VARIANT OUTDIR
 
   TAPE     a tape of the main repository, such as docs/demo/demo.tape
-  NAME     the recording's name: tour, erd, dashboard, chart, explain
+  NAME     the recording's name: tour, erd, edit, dashboard, chart, explain,
+           files, mongodb
   VARIANT  c: the site's charcoal terminal colours, the app's own defaults
               (what the site shows)
            b: c, with amber set in tablecli's [colors]
